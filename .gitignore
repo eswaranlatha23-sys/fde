@@ -1,0 +1,14 @@
+# Virtual environments
+.venv/
+venv/
+
+# Secrets: never commit real credentials (use .env.example as the template)
+.env
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Temporary files written by the apps
+*.tmp

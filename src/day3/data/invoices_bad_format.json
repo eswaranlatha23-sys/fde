@@ -1,0 +1,111 @@
+[
+  {
+    "change": "amount as words",
+    "record": {
+      "invoice_id": "INV-1001",
+      "customer": "Acme Corp",
+      "invoice_date": "2026-11-01",
+      "due_date": "2026-12-01",
+      "amount": "twelve thousand",
+      "status": "Paid"
+    }
+  },
+  {
+    "change": "amount negative",
+    "record": {
+      "invoice_id": "INV-1001",
+      "customer": "Acme Corp",
+      "invoice_date": "2026-11-01",
+      "due_date": "2026-12-01",
+      "amount": -500,
+      "status": "Paid"
+    }
+  },
+  {
+    "change": "date as DD-MM-YYYY",
+    "record": {
+      "invoice_id": "INV-1001",
+      "customer": "Acme Corp",
+      "invoice_date": "01-11-2026",
+      "due_date": "2026-12-01",
+      "amount": "12500.00",
+      "status": "Paid"
+    }
+  },
+  {
+    "change": "date with slashes",
+    "record": {
+      "invoice_id": "INV-1001",
+      "customer": "Acme Corp",
+      "invoice_date": "2026-11-01",
+      "due_date": "2026/12/01",
+      "amount": "12500.00",
+      "status": "Paid"
+    }
+  },
+  {
+    "change": "impossible date",
+    "record": {
+      "invoice_id": "INV-1001",
+      "customer": "Acme Corp",
+      "invoice_date": "2026-11-01",
+      "due_date": "2026-02-30",
+      "amount": "12500.00",
+      "status": "Paid"
+    }
+  },
+  {
+    "change": "status not allowed",
+    "record": {
+      "invoice_id": "INV-1001",
+      "customer": "Acme Corp",
+      "invoice_date": "2026-11-01",
+      "due_date": "2026-12-01",
+      "amount": "12500.00",
+      "status": "Done"
+    }
+  },
+  {
+    "change": "status lowercase",
+    "record": {
+      "invoice_id": "INV-1001",
+      "customer": "Acme Corp",
+      "invoice_date": "2026-11-01",
+      "due_date": "2026-12-01",
+      "amount": "12500.00",
+      "status": "paid"
+    }
+  },
+  {
+    "change": "id without INV-",
+    "record": {
+      "invoice_id": "1001",
+      "customer": "Acme Corp",
+      "invoice_date": "2026-11-01",
+      "due_date": "2026-12-01",
+      "amount": "12500.00",
+      "status": "Paid"
+    }
+  },
+  {
+    "change": "customer empty",
+    "record": {
+      "invoice_id": "INV-1001",
+      "customer": "",
+      "invoice_date": "2026-11-01",
+      "due_date": "2026-12-01",
+      "amount": "12500.00",
+      "status": "Paid"
+    }
+  },
+  {
+    "change": "customer missing",
+    "record": {
+      "invoice_id": "INV-1001",
+      "invoice_date": "2026-11-01",
+      "due_date": "2026-12-01",
+      "amount": "12500.00",
+      "status": "Paid"
+    }
+  }
+]

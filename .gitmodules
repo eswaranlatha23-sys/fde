@@ -1,0 +1,3 @@
+[submodule "fastapi_homework"]
+	path = fastapi_homework
+	url = https://github.com/eswaranlatha23-sys/kutraleeswarans.git
