@@ -1,3 +1,6 @@
 [submodule "fastapi_homework"]
 	path = fastapi_homework
 	url = https://github.com/eswaranlatha23-sys/kutraleeswarans.git
+[submodule "day4_homework/expense_api"]
+	path = day4_homework/expense_api
+	url = https://github.com/eswaranlatha23-sys/expense_api.git
