@@ -1,0 +1,20 @@
+{
+  "name": "day5-typescript",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "a1": "tsc && node dist/assignment1_patient.js",
+    "a2": "tsc && node dist/assignment2_patients.js",
+    "a2:add": "tsc && node dist/assignment2_patients.js --add",
+    "a3": "tsc && node dist/assignment3_fetch_api.js"
+  },
+  "devDependencies": {
+    "@types/node": "^16.18.126",
+    "@types/node-fetch": "^2.6.13",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  }
+}

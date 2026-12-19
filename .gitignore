@@ -12,3 +12,5 @@ __pycache__/
 
 # Temporary files written by the apps
 *.tmp
+node_modules/
+dist/
