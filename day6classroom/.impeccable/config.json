@@ -1,0 +1,19 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "activity1/index.html",
+          "activity2/index.html",
+          "activity3/index.html"
+        ],
+        "createdAt": "2026-12-20T10:54:21.562Z",
+        "reason": "table-wrapper div: its th/td children carry 11-12px padding, so text is not flush with the border"
+      }
+    ]
+  }
+}

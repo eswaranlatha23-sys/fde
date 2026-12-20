@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Invoice page connected to the FastAPI + PostgreSQL invoice API">
+    <title>Invoice Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Invoice Manager</h1>
+        <p>Create invoices and view the invoice list, saved in PostgreSQL</p>
+    </header>
+
+    <main>
+        <!-- Section 1: Create invoice form (sends POST /invoices) -->
+        <section id="create-invoice">
+            <h2>Create Invoice</h2>
+            <form id="invoice-form" class="invoice-form" novalidate>
+                <div class="theme-switch">
+                    <span class="label">Form Theme</span>
+                    <label><input type="radio" name="theme" id="theme-light" checked> Light</label>
+                    <label><input type="radio" name="theme" id="theme-dark"> Dark</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="invoice-id">Invoice ID</label>
+                    <input type="text" id="invoice-id" name="invoice_id" placeholder="e.g. INV-104"
+                           pattern="INV-[0-9]+" maxlength="20" required>
+                    <div class="options">
+                        <label><input type="checkbox" id="auto-id" checked> Use the next free ID</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="vendor">Vendor</label>
+                    <input type="text" id="vendor" name="vendor" placeholder="e.g. ABC Ltd" maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" id="amount" name="amount" min="0.01" step="0.01" placeholder="0.00" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" name="status">
+                        <option value="PENDING" selected>Pending</option>
+                        <option value="PAID">Paid</option>
+                        <option value="OVERDUE">Overdue</option>
+                        <option value="CANCELLED">Cancelled</option>
+                    </select>
+                </div>
+
+                <p id="form-message" class="message" role="status" aria-live="polite"></p>
+
+                <div class="form-actions">
+                    <button type="reset" class="secondary">Clear</button>
+                    <button type="submit" id="submit-btn">Create Invoice</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Section 2: Invoice list (filled from GET /invoices) -->
+        <section id="invoice-list">
+            <div class="section-title">
+                <h2>All Invoices</h2>
+                <span id="invoice-count" class="count"></span>
+            </div>
+            <p id="list-message" class="message" role="status" aria-live="polite"></p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Invoice ID</th>
+                            <th>Vendor</th>
+                            <th class="num">Amount (₹)</th>
+                            <th>Status</th>
+                            <th>Approval</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-rows">
+                        <!-- No hard-coded rows: script.js adds one row per invoice from the API -->
+                        <tr class="placeholder"><td colspan="5">Loading invoices…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

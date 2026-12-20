@@ -1,0 +1,262 @@
+/* ===== Reset & base ===== */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #222;
+    /* Page background gradient (contrasts with the white sections) */
+    background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 50%, #e8e0f5 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* ===== Header ===== */
+header {
+    background: linear-gradient(90deg, #1f3a5f 0%, #3b5998 100%);
+    color: #fff;
+    padding: 24px 40px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    margin: 4px 0 0;
+    color: #c9d6e8;
+}
+
+/* ===== Main & sections ===== */
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+    border: 1px solid #dde3ea;
+    border-radius: 10px;
+    padding: 24px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 16px rgba(31, 58, 95, 0.1);
+}
+
+h2 {
+    margin: 0 0 16px;
+    font-size: 22px;
+    color: #1f3a5f;
+    border-bottom: 2px solid #e5e9ef;
+    padding-bottom: 8px;
+}
+
+/* ===== Form: theme variables (Light = default) ===== */
+.invoice-form {
+    --form-bg: linear-gradient(135deg, #ffffff 0%, #f1f5fb 100%);
+    --form-text: #222;
+    --form-label: #1f3a5f;
+    --input-bg: #fff;
+    --input-border: #b8c2cf;
+    --input-text: #222;
+    --focus: #3b5998;
+
+    background: var(--form-bg);
+    color: var(--form-text);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Dark theme: switched on by the "Dark" radio button inside the form */
+.invoice-form:has(#theme-dark:checked) {
+    --form-bg: linear-gradient(135deg, #1e2533 0%, #2c3548 100%);
+    --form-text: #e6e9ef;
+    --form-label: #9cc3ff;
+    --input-bg: #141a24;
+    --input-border: #45506a;
+    --input-text: #e6e9ef;
+    --focus: #6ea8ff;
+}
+
+.theme-switch {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.theme-switch .label {
+    font-weight: 600;
+    color: var(--form-label);
+}
+
+/* ===== Form fields ===== */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group > label,
+.form-group .label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--form-label);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 100%;
+    max-width: 400px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--input-text);
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px rgba(59, 89, 152, 0.25);
+}
+
+input::placeholder {
+    color: #8a94a6;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--focus);
+    margin-right: 4px;
+    cursor: pointer;
+}
+
+.options label,
+.theme-switch label {
+    cursor: pointer;
+}
+
+.options label {
+    margin-right: 20px;
+}
+
+/* ===== Buttons: right corner + gradient ===== */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+button {
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2f52c9 0%, #7a2f9c 100%);
+    box-shadow: 0 3px 8px rgba(78, 124, 255, 0.35);
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(78, 124, 255, 0.45);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button.secondary {
+    background: linear-gradient(135deg, #e9edf2 0%, #cfd6df 100%);
+    color: #1f2933;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Table ===== */
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #dde3ea;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+thead th {
+    background: linear-gradient(90deg, #1f3a5f 0%, #3b5998 100%);
+    color: #fff;
+    text-align: left;
+    padding: 12px;
+    font-weight: 600;
+}
+
+tbody td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #e5e9ef;
+}
+
+/* Alternate row colours */
+tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #eaf1fb;
+}
+
+tbody tr:hover {
+    background-color: #d6e4f7;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ===== Status badges ===== */
+.status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.paid    { background-color: #d4edda; color: #1e6b33; }
+.status.pending { background-color: #fff3cd; color: #85640a; }
+.status.overdue { background-color: #f8d7da; color: #8a1f2b; }

@@ -6,11 +6,21 @@ Then open http://127.0.0.1:8000/docs
 """
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 import services
 from models import Invoice, InvoiceOut, InvoiceUpdate
 
 app = FastAPI(title="Invoice API - Day 4 (PostgreSQL)")
+
+# CORS (Day 6 Activity 3): lets the invoice page in day6classroom/activity3, which is opened
+# from a different origin (a file or another port), call this API from the browser.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.get("/invoices", response_model=list[InvoiceOut])

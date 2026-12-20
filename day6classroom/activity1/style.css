@@ -1,0 +1,143 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #222;
+}
+
+/* Header */
+header {
+    background-color: #1f3a5f;
+    color: #fff;
+    padding: 20px 40px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+header p {
+    margin: 4px 0 0;
+    color: #c9d6e8;
+}
+
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Sections */
+section {
+    background-color: #fff;
+    border: 1px solid #dde3ea;
+    border-radius: 6px;
+    padding: 20px 30px;
+    margin-bottom: 30px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #1f3a5f;
+    border-bottom: 2px solid #e5e9ef;
+    padding-bottom: 8px;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group > label,
+.form-group .label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 100%;
+    max-width: 400px;
+    padding: 8px 10px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.options label {
+    margin-right: 20px;
+}
+
+.form-actions {
+    margin-top: 20px;
+}
+
+button {
+    background-color: #1f3a5f;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #2d5286;
+}
+
+button.secondary {
+    background-color: #e5e9ef;
+    color: #222;
+    margin-left: 8px;
+}
+
+/* Table */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    background-color: #1f3a5f;
+    color: #fff;
+    text-align: left;
+    padding: 10px;
+}
+
+tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #e5e9ef;
+}
+
+tbody tr:hover {
+    background-color: #eef3f9;
+}
+
+td.num {
+    text-align: right;
+}
+
+/* Status badges */
+.status {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.paid    { background-color: #d4edda; color: #1e6b33; }
+.status.pending { background-color: #fff3cd; color: #85640a; }
+.status.overdue { background-color: #f8d7da; color: #8a1f2b; }
